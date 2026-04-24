@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> TreeFlow Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scanline overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Floating particles canvas -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <span class="logo-icon">⬡</span>
+        <div>
+          <span class="logo-title">SRM</span>
+          <span class="logo-sub">TreeFlow Engine</span>
+        </div>
+      </div>
+      <div class="header-status">
+        <span class="status-dot" id="apiStatus"></span>
+        <span class="status-label" id="apiStatusLabel">checking…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <main>
+    <!-- Input Panel -->
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <span class="panel-tag">01</span>
+        <h2>Node Edges Input</h2>
+        <div class="panel-hint">one edge per line  ·  format: <code>A->B</code></div>
+      </div>
+
+      <div class="input-zone">
+        <textarea
+          id="nodeInput"
+          spellcheck="false"
+          placeholder="A->B&#10;"
+        ></textarea>
+        <div class="input-meta">
+          <span id="edgeCount">0 edges</span>
+          <span id="validCount"></span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="loadExample" class="btn-ghost">load example</button>
+        <button id="clearBtn" class="btn-ghost">clear</button>
+        <button id="submitBtn" class="btn-primary">
+          <span class="btn-text">Process Hierarchy</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Output Panel -->
+    <section class="panel output-panel" id="outputPanel">
+      <div class="panel-header">
+        <span class="panel-tag">02</span>
+        <h2>Analysis Results</h2>
+        <div id="timingBadge" class="timing-badge hidden"></div>
+      </div>
+
+      <div id="resultsArea">
+        <div class="idle-state">
+          <div class="idle-icon">◈</div>
+          <p>Enter node edges and click <strong>Process Hierarchy</strong></p>
+          <p class="idle-sub">Results will appear here</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════ TOAST ═══════════════ -->
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
