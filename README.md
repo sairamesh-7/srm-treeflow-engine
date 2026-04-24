@@ -139,4 +139,4 @@ This project is licensed under the terms specified in the LICENSE file.
 ## Author
 
 SaiRamesh (RA2311028010045)
-Email: sp2610@srmist.edu.in</content>
+Email: sairamesh.pragada@gmail.com</content>
